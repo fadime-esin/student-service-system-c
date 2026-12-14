@@ -1,0 +1,12 @@
+# Build output
+*.exe
+*.o
+*.out
+a.out
+student_system
+
+# Editor / OS files
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
