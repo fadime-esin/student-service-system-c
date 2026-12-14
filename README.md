@@ -45,9 +45,66 @@ Linked list ──► Circular queue ──serve──► Stack
 12. Exit
 ```
 
+### Example session
+
+```text
+Loading students manually into the linked list...
+8 students added to the linked list.
+
+Enter choice: 1
+===== STUDENT LIST =====
+Ali Yilmaz | ID: 23021401 | Dept: CE | GPA: 3.45
+Sara Kaya | ID: 23021402 | Dept: E | GPA: 3.10
+...
+
+Enter choice: 4
+Queue created from linked list.
+
+Enter choice: 6
+Serving: Ali Yilmaz
+
+Enter choice: 7
+===== STACK (Served Students) =====
+Ali Yilmaz | ID: 23021401
+
+Enter choice: 9
+Binary Search Tree created.
+
+Enter choice: 11
+Enter ID to search in BST: 23021404
+Student Found in BST:
+Lina Can | GPA: 3.75
+```
+
 ### Error handling
 
-Full and empty queue or stack, unknown student IDs and invalid menu choices are all detected. In each case the program prints a message instead of corrupting its state. Duplicate student IDs are not inserted into the BST.
+| Situation | Program response |
+|---|---|
+| Queue full / empty | `Queue is full.` / `Queue is empty.` and the state stays unchanged |
+| Stack full / empty | `Stack is full.` / `Stack is empty.` and the state stays unchanged |
+| Unknown student ID (list or BST) | `Student not found.` |
+| Invalid menu choice | `Invalid choice.` and the menu is shown again |
+| Duplicate ID inserted into the BST | Ignored, so IDs stay unique |
+
+## Time complexity
+
+| Operation | Data structure | Complexity |
+|---|---|---|
+| Insert at end, search, delete by ID | Singly linked list | O(n) |
+| Enqueue, dequeue | Circular queue | O(1) |
+| Push, pop | Stack | O(1) |
+| Insert, search by ID | Binary search tree | O(log n) on average, O(n) in the worst case |
+| In-order traversal (sorted by ID) | Binary search tree | O(n) |
+
+> **Note:** The sample IDs are inserted in increasing order (23021401 → 23021408), so the BST becomes *right-skewed* and behaves like a linked list. That is the O(n) worst case. A self-balancing tree such as an AVL tree, or inserting students in random order, would keep searches at O(log n).
+
+## What this project demonstrates
+
+- Implementing core data structures in C with pointers and `struct`s
+- Dynamic memory management with `malloc` / `free`, freeing every node on exit
+- A circular buffer that uses modular arithmetic and a `count` field to tell a full queue from an empty one
+- Recursion for BST insert, search, in-order traversal and post-order deletion
+- Combining several data structures in one workflow: list → queue → stack, and list → BST
 
 ## Build and run
 
@@ -67,6 +124,7 @@ gcc src/student_system.c -o student_system
 
 ## Possible improvements
 
+- Use a self-balancing BST (e.g. AVL) to guarantee O(log n) search
 - Keep the queue and the BST in sync when a student is deleted from the list
 - Let the user add new students from the menu and load or save them from a file
 - Validate non-numeric menu input
